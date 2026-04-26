@@ -69,3 +69,13 @@ Once both the backend and frontend servers are running simultaneously:
 6. Register a second user.
 7. Send a message from one window — you will see it instantly appear in the other window via Socket.IO! 
 8. Upon refreshing the page, all chat history is fetched from MongoDB seamlessly.
+
+
+---
+
+## Author
+
+Made with ❤️ by **Atul Rana**
+
+- GitHub: https://github.com/atulrana0209
+- Email: atulrana0209@gmail.com
