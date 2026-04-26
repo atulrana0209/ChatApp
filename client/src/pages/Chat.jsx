@@ -19,9 +19,11 @@ const Chat = () => {
   }, []);
 
   const handleSendMessage = (content) => {
-    // In a real app, you would get the logged-in user's ID
-    const senderId = 'placeholder_user_id'; 
-    socket.emit('sendMessage', { sender: senderId, content });
+    const userString = localStorage.getItem('user');
+    if (!userString) return; // Handle not logged in case
+    
+    const user = JSON.parse(userString);
+    socket.emit('sendMessage', { sender: user._id, content });
   };
 
   return (

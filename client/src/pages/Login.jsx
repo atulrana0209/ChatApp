@@ -1,29 +1,64 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import authService from '../services/authService';
 
 const Login = () => {
+  const [isLogin, setIsLogin] = useState(true);
+  const [formData, setFormData] = useState({ username: '', password: '' });
+  const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: implement login logic
-    navigate('/chat');
+    setError('');
+    try {
+      if (isLogin) {
+        await authService.login(formData);
+      } else {
+        await authService.register(formData);
+      }
+      navigate('/chat');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Authentication failed');
+    }
   };
 
   return (
     <div className="login-container">
-      <h2>Login to Chat</h2>
-      <form onSubmit={handleLogin}>
+      <h2>{isLogin ? 'Login to Chat' : 'Register for Chat'}</h2>
+      {error && <p className="error" style={{ color: 'red' }}>{error}</p>}
+      <form onSubmit={handleSubmit}>
         <div>
           <label>Username</label>
-          <input type="text" placeholder="Enter username" />
+          <input
+            type="text"
+            name="username"
+            value={formData.username}
+            onChange={handleChange}
+            placeholder="Enter username"
+            required
+          />
         </div>
         <div>
           <label>Password</label>
-          <input type="password" placeholder="Enter password" />
+          <input
+            type="password"
+            name="password"
+            value={formData.password}
+            onChange={handleChange}
+            placeholder="Enter password"
+            required
+          />
         </div>
-        <button type="submit">Login / Register</button>
+        <button type="submit">{isLogin ? 'Login' : 'Register'}</button>
       </form>
+      <p style={{ marginTop: '1rem', cursor: 'pointer', color: 'blue' }} onClick={() => setIsLogin(!isLogin)}>
+        {isLogin ? 'Need an account? Register' : 'Already have an account? Login'}
+      </p>
     </div>
   );
 };
