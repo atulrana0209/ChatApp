@@ -31,18 +31,21 @@ const Chat = () => {
     };
   }, []);
 
+  const userString = localStorage.getItem('user');
+  const currentUser = userString ? JSON.parse(userString) : null;
+
   const handleSendMessage = (content) => {
-    const userString = localStorage.getItem('user');
-    if (!userString) return; // Handle not logged in case
+    if (!currentUser) return; // Handle not logged in case
     
-    const user = JSON.parse(userString);
-    socket.emit('sendMessage', { sender: user._id, content });
+    socket.emit('sendMessage', { sender: currentUser._id, content });
   };
 
   return (
     <div className="chat-container">
-      <h2>Chat Room</h2>
-      <MessageList messages={messages} />
+      <div className="chat-header">
+        <h2>Chat Room</h2>
+      </div>
+      <MessageList messages={messages} currentUser={currentUser} />
       <MessageInput onSendMessage={handleSendMessage} />
     </div>
   );
